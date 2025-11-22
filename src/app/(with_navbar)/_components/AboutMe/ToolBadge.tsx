@@ -1,4 +1,4 @@
-import MYImage from "@/components/Ui/MYImage";
+import MYImage from "@/components/shared/UI/MYImage";
 import { TSkill } from "@/types/skill";
 
 const ToolBadge = ({ skill }: { skill: TSkill }) => (

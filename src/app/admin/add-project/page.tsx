@@ -6,7 +6,7 @@ import MYInput from "@/components/Forms/MYInput";
 import MYTextArea from "@/components/Forms/MYTextArea";
 import { useCreateProjectIntoDbMutation } from "@/redux/api/projectsApi";
 import { FieldValues } from "react-hook-form";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 
 const defaultProjectValue = {
   projectName: "",

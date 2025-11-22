@@ -1,6 +1,6 @@
 "use client";
 
-import ActiveLink from "@/components/Ui/ActiveLink";
+import ActiveLink from "@/components/shared/UI/ActiveLink";
 import { deleteCookies } from "@/services/actions/deleteCookies";
 import { removeUser } from "@/services/auth.services";
 import Link from "next/link";

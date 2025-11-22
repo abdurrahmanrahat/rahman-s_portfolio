@@ -2,6 +2,6 @@
 
 import { cookies } from "next/headers";
 
-export const setAccessToken = (token: string) => {
-  cookies().set("accessToken", token);
+export const setAccessToken = async (token: string) => {
+  (await cookies()).set("accessToken", token);
 };

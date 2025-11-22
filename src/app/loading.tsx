@@ -1,4 +1,4 @@
-import { MyLoader } from "@/components/Ui/MyLoader";
+import { MyLoader } from "@/components/shared/UI/MyLoader";
 
 const LoadingPage = () => {
   return (

@@ -6,7 +6,7 @@ import MYInput from "@/components/Forms/MYInput";
 import MYTextArea from "@/components/Forms/MYTextArea";
 import { useCreateArticleIntoDbMutation } from "@/redux/api/articlesApi";
 import { FieldValues } from "react-hook-form";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 
 const image_hoisting_token = process.env.NEXT_PUBLIC_imgBB_token;
 

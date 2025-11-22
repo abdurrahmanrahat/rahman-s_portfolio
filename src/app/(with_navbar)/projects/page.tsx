@@ -1,4 +1,4 @@
-import Container from "@/components/Ui/Container";
+import Container from "@/components/shared/UI/Container";
 import ProjectLists from "./_components/ProjectLists";
 
 const ProjectsPage = async () => {

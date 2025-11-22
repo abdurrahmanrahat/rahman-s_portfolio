@@ -1,6 +1,6 @@
 "use client";
 
-import MYImage from "@/components/Ui/MYImage";
+import MYImage from "@/components/shared/UI/MYImage";
 import { TProject } from "@/types/project";
 import { stripHtml, truncateText } from "@/utils/html-string";
 import { Eye } from "lucide-react";

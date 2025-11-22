@@ -7,10 +7,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdArrowForward, IoMdClose } from "react-icons/io";
-import ActiveLink from "../Ui/ActiveLink";
-import Container from "../Ui/Container";
-import MyButton from "../Ui/MyButton";
 import ThemeToggle from "./ThemeToggle";
+import ActiveLink from "./UI/ActiveLink";
+import Container from "./UI/Container";
+import MyButton from "./UI/MyButton";
 
 const Navbar = () => {
   const [isOpenMenu, setIsOpenMenu] = useState(false);

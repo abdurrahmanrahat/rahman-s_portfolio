@@ -1,5 +1,5 @@
-import Container from "@/components/Ui/Container";
-import MYButtonIconFirst from "@/components/Ui/MYButtonIconFirst";
+import Container from "@/components/shared/UI/Container";
+import MYButtonIconFirst from "@/components/shared/UI/MYButtonIconFirst";
 import { projectsData } from "@/data/project";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import Image from "next/image";

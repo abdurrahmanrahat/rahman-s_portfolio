@@ -4,7 +4,7 @@ import MYForm from "@/components/Forms/MYForm";
 import MYInput from "@/components/Forms/MYInput";
 import { useCreateSkillIntoDbMutation } from "@/redux/api/skillsApi";
 import { FieldValues } from "react-hook-form";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 
 const AddSkill = () => {
   const [createSkillIntoDb] = useCreateSkillIntoDbMutation();

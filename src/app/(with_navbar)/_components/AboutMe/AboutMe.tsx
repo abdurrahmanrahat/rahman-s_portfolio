@@ -1,5 +1,5 @@
-import Container from "@/components/Ui/Container";
-import MYImage from "@/components/Ui/MYImage";
+import Container from "@/components/shared/UI/Container";
+import MYImage from "@/components/shared/UI/MYImage";
 import { skillsData } from "@/data/tool";
 import { TSkill } from "@/types/skill";
 import Stats from "./Stats";

@@ -1,8 +1,8 @@
 "use client";
 
-import Container from "@/components/Ui/Container";
-import MyButton from "@/components/Ui/MyButton";
-import MYImage from "@/components/Ui/MYImage";
+import Container from "@/components/shared/UI/Container";
+import MyButton from "@/components/shared/UI/MyButton";
+import MYImage from "@/components/shared/UI/MYImage";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa6";
 import { TypeAnimation } from "react-type-animation";

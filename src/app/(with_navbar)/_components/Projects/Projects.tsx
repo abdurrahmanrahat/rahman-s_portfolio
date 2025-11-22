@@ -1,5 +1,5 @@
-import Container from "@/components/Ui/Container";
-import SectionTitle from "@/components/Ui/SectionTitle";
+import Container from "@/components/shared/UI/Container";
+import SectionTitle from "@/components/shared/UI/SectionTitle";
 import ProjectLists from "./ProjectLists";
 
 const Projects = () => {

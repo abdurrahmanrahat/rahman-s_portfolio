@@ -2,6 +2,6 @@
 
 import { cookies } from "next/headers";
 
-export const deleteCookies = () => {
-  cookies().delete("accessToken");
+export const deleteCookies = async () => {
+  (await cookies()).delete("accessToken");
 };
