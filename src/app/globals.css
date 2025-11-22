@@ -17,6 +17,20 @@
     --shadow-cardDarkShadow: rgba(60, 80, 111, 0.09) -2px 4px 20px 0px;
 }
 
+:root {
+    --card-bg: #ffffff;
+    --card-text: #111111;
+    --card-border: #e5e7eb;
+    --card-shadow: rgba(0, 0, 0, 0.10) 0px 1px 14px 0px;
+}
+
+.dark {
+    --card-bg: #111111;
+    --card-text: #ffffff;
+    --card-border: #333333;
+    --card-shadow: rgba(60, 80, 111, 0.09) -2px 4px 20px 0px;
+}
+
 @layer base {}
 
 @layer utilities {
