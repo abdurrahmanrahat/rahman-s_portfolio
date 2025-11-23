@@ -61,7 +61,8 @@ const ExperienceCard = ({ item }: { item: TExperience }) => {
           className="text-sm md:text-base inline-flex items-center gap-2 mt-4 px-3 md:px-4 py-1.5 md:py-2 bg-primary text-dark font-semibold rounded-md 
                      hover:opacity-90 transition"
         >
-          <ExternalLink className="w-4 h-4 md:w-5 md:h-5" /> View Demo
+          <ExternalLink className="w-4 h-4 md:w-5 md:h-5" /> View
+          <span className="hidden md:block">Demo</span>
         </a>
       )}
     </VerticalTimelineElement>

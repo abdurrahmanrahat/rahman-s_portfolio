@@ -5,7 +5,7 @@ import { TProject } from "@/types/project";
 const RelatedProjects = () => {
   return (
     <div className="mt-12">
-      <h2 className="text-3xl md:text-3xl xl:text-4xl font-bold mb-5">
+      <h2 className="text-2xl md:text-3xl xl:text-3xl font-bold mb-5">
         Related Projects
       </h2>
 

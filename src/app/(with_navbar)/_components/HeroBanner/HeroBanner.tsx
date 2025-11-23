@@ -23,7 +23,7 @@ const HeroBanner = () => {
               src={`/images/rahat/rahat.png`}
               className=""
               alt="person image"
-              width={440}
+              width={400}
               height={400}
               // data-aos="fade-left"
               // data-aos-duration="2000"

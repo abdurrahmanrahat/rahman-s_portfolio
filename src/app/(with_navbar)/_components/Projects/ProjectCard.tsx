@@ -27,7 +27,7 @@ const ProjectCard = ({ project }: { project: TProject }) => {
       <div className="space-y-4 px-4 my-4">
         <div className="flex items-center justify-between">
           <Link href={`/projects/${project?.slug}`}>
-            <h4 className="text-base md:text-xl 2xl:text-2xl font-medium">
+            <h4 className="text-base md:text-xl hover:text-primary transition-all duration-300 font-medium">
               {project.name}
             </h4>
           </Link>
@@ -37,9 +37,11 @@ const ProjectCard = ({ project }: { project: TProject }) => {
           </Link>
         </div>
 
-        <p className="text-sm 2xl:text-base text-gray-600 dark:text-gray-300 wrap-break-word whitespace-normal leading-[1.4]">
-          {truncateText(stripHtml(project.description), 130)}
-        </p>
+        <Link href={`/projects/${project?.slug}`}>
+          <p className="text-sm 2xl:text-base text-gray-600 dark:text-gray-400 wrap-break-word whitespace-normal leading-[1.4]">
+            {truncateText(stripHtml(project.description), 130)}
+          </p>
+        </Link>
       </div>
     </div>
   );

@@ -13,7 +13,7 @@ const Stats = () => {
     {
       value: "99",
       valueSign: "%",
-      label: "Client retention rate",
+      label: "Client satisfaction",
     },
   ];
 

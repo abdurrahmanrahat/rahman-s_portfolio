@@ -1,12 +1,13 @@
 import Container from "@/components/shared/UI/Container";
 import MYButtonIconFirst from "@/components/shared/UI/MYButtonIconFirst";
+import NoDataFound from "@/components/shared/UI/NoDataFound";
 import { projectsData } from "@/data/project";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import RelatedProjects from "./_components/RelatedProjects";
 
-const PageDetailsPage = async ({
+const ProjectDetailsPage = async ({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -17,9 +18,10 @@ const PageDetailsPage = async ({
 
   if (!project) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-gray-300">
-        Project not found.
-      </div>
+      <NoDataFound
+        title="Project not found"
+        description={`The project with the slug: ${slug} is not found right now. Please check back later.`}
+      />
     );
   }
 
@@ -40,7 +42,7 @@ const PageDetailsPage = async ({
           {/* Project Header */}
           <div className="space-y-6">
             <div>
-              <h1 className="text-4xl font-bold text-dark dark:text-white">
+              <h1 className="text-4xl font-semibold text-dark dark:text-white">
                 {project.name}
               </h1>
 
@@ -137,4 +139,4 @@ const PageDetailsPage = async ({
   );
 };
 
-export default PageDetailsPage;
+export default ProjectDetailsPage;
