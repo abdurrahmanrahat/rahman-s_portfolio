@@ -1,30 +1,34 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
 import { ReactNode } from "react";
 import {
-  FieldValues,
   FormProvider,
   SubmitHandler,
   useForm,
+  UseFormProps,
 } from "react-hook-form";
+import { z, ZodObject } from "zod";
 
-type TFormConfig = {
-  defaultValues?: Record<string, any>;
+type TFormProps<TSchema extends ZodObject<any>> = {
+  children: ReactNode;
+  onSubmit: SubmitHandler<z.infer<TSchema>>;
+  defaultValues: UseFormProps<z.infer<TSchema>>["defaultValues"];
+  schema: TSchema;
 };
 
-type TFormProps = {
-  children: ReactNode;
-  onSubmit: SubmitHandler<FieldValues>;
-} & TFormConfig;
+const MYForm = <TSchema extends ZodObject<any>>({
+  children,
+  onSubmit,
+  defaultValues,
+  schema,
+}: TFormProps<TSchema>) => {
+  const methods = useForm<z.infer<TSchema>>({
+    defaultValues,
+    resolver: zodResolver(schema),
+  });
 
-const MYForm = ({ children, onSubmit, defaultValues }: TFormProps) => {
-  const formConfig: TFormConfig = {};
-  if (defaultValues) {
-    formConfig["defaultValues"] = defaultValues;
-  }
-
-  const methods = useForm(formConfig);
-
-  // onsubmit function
-  const submit: SubmitHandler<FieldValues> = (data) => {
+  const submit: SubmitHandler<z.infer<TSchema>> = (data) => {
     onSubmit(data);
     methods.reset();
   };

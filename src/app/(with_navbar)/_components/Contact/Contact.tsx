@@ -6,15 +6,14 @@ import FormSection from "./FormSection";
 
 export default function Contact() {
   return (
-    <section className="py-16">
+    <section className="my-14 md:my-20">
       <Container>
         <div
-          className="w-full max-w-5xl mx-auto rounded-xl md:p-12 shadow-lg 
+          className="w-full max-w-5xl mx-auto rounded-xl p-4 md:p-8 lg:p-12 shadow-lg 
                       bg-white-shed dark:bg-dark-shed border border-border dark:border-border"
         >
-          <div className="grid grid-cols-12 gap-10">
-            {/* LEFT SIDE */}
-            <div className="col-span-12 md:col-span-5">
+          <div className="md:flex md:gap-5 lg:gap-10">
+            <div className="">
               <div className="relative w-full max-w-sm h-[300px] rounded-md overflow-hidden">
                 <Image
                   src="/images/rahat/rahman.jpg"
@@ -90,8 +89,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* RIGHT SIDE – FORM */}
-            <div className="col-span-12 md:col-span-7">
+            <div className="flex-1 mt-10 md:mt-0">
               <h2 className="text-2xl md:text-3xl font-bold mb-2 text-gray-800 dark:text-gray-200">
                 Let’s Discuss Your Project
               </h2>

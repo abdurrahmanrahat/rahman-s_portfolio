@@ -1,18 +1,44 @@
 "use client";
 
+import MYForm from "@/components/Forms/MYForm";
+import MYInput from "@/components/Forms/MYInput";
+import MYTextArea from "@/components/Forms/MYTextArea";
 import emailjs from "@emailjs/browser";
+import { Loader } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
+import z from "zod";
+
+const contactSchema = z.object({
+  name: z
+    .string()
+    .min(3, "Full Name must be at least 3 characters")
+    .max(50, "Full Name is too long"),
+
+  email: z.string().email("Invalid email format"),
+
+  whatsapp: z
+    .string()
+    .min(8, "WhatsApp number is too short")
+    .max(20, "WhatsApp number is too long"),
+
+  message: z.string().min(8, "Project details must be at least 8 characters"),
+});
+
+export type TContactForm = z.infer<typeof contactSchema>;
+
+const contactDefaultValues: TContactForm = {
+  name: "",
+  email: "",
+  whatsapp: "",
+  message: "",
+};
 
 const FormSection = () => {
-  async function handleSubmit(e: React.MouseEvent<HTMLButtonElement>) {
-    e.preventDefault();
+  const [isLoading, setIsLoading] = useState(false);
 
-    const formEl = (e.currentTarget as HTMLButtonElement).form;
-    if (!formEl) return;
-
-    const formData = new FormData(formEl);
-    const values = Object.fromEntries(formData.entries());
-
+  const handleContact = async (values: TContactForm) => {
+    setIsLoading(true);
     // Prepare the email payload
     const templateParams = {
       name: values.name,
@@ -46,59 +72,87 @@ const FormSection = () => {
         }
       );
 
-    formEl.reset();
-  }
+    setIsLoading(false);
+  };
 
   return (
-    <form className="space-y-4">
-      {/* Name + Email */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input
-          name="name"
-          required
-          placeholder="Full Name *"
-          className="px-4 py-3 rounded-md border border-border dark:border-border 
-                             bg-white-shed dark:bg-dark-shed text-gray-800 dark:text-gray-200 outline-none"
-        />
+    <MYForm
+      onSubmit={handleContact}
+      schema={contactSchema}
+      defaultValues={contactDefaultValues}
+    >
+      <div className="flex flex-col gap-6">
+        {/* Fields */}
+        <div className="w-full grid grid-cols-1 gap-4">
+          {/* Name Field */}
+          <div className="grid gap-1">
+            <label
+              htmlFor="name"
+              className="text-sm 2xl:text-base font-medium text-gray-700 dark:text-gray-300"
+            >
+              Full Name <span className="text-red-500 font-medium">*</span>
+            </label>
+            <MYInput name="name" placeholder="" />
+          </div>
 
-        <input
-          name="email"
-          required
-          type="email"
-          placeholder="Email Address *"
-          className="px-4 py-3 rounded-md border border-border dark:border-border 
-                             bg-white-shed dark:bg-dark-shed text-gray-800 dark:text-gray-200 outline-none"
-        />
+          {/* Email Field */}
+          <div className="grid gap-1">
+            <label
+              htmlFor="email"
+              className="text-sm 2xl:text-base font-medium text-gray-700 dark:text-gray-300"
+            >
+              Email Address <span className="text-red-500 font-medium">*</span>
+            </label>
+            <MYInput name="email" type="email" placeholder="" />
+          </div>
+
+          {/* whatsapp Field */}
+          <div className="grid gap-1">
+            <label
+              htmlFor="whatsapp"
+              className="text-sm 2xl:text-base font-medium text-gray-700 dark:text-gray-300"
+            >
+              WhatsApp Number{" "}
+              <span className="text-red-500 font-medium">*</span>
+            </label>
+            <MYInput name="whatsapp" placeholder="" />
+          </div>
+
+          {/* Name Field */}
+          <div className="grid gap-1">
+            <label
+              htmlFor="name"
+              className="text-sm 2xl:text-base font-medium text-gray-700 dark:text-gray-300"
+            >
+              Project Details{" "}
+              <span className="text-red-500 font-medium">*</span>
+            </label>
+            <MYTextArea
+              name="message"
+              placeholder="Enter your project details..."
+            />
+          </div>
+        </div>
+
+        {/* Submit Button */}
+        <div className="mt-2 w-full">
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="h-11 2xl:h-12 cursor-pointer w-full bg-primary text-dark hover:bg-primary/90 transition-all duration-300 font-medium rounded-full"
+          >
+            {isLoading ? (
+              <span className="flex items-center gap-2">
+                <Loader className="h-4 w-4 animate-spin animation-duration-[1.4s]" />{" "}
+                <span>Sending...</span>
+              </span>
+            ) : (
+              "Send Message"
+            )}
+          </button>
+        </div>
       </div>
-
-      {/* WhatsApp Number */}
-      <input
-        name="whatsapp"
-        required
-        placeholder="WhatsApp Number *"
-        className="px-4 py-3 rounded-md border border-border dark:border-border 
-                           bg-white-shed dark:bg-dark-shed text-gray-800 dark:text-gray-200 outline-none w-full"
-      />
-
-      {/* Project Details */}
-      <textarea
-        name="message"
-        required
-        rows={5}
-        placeholder="Project Details *"
-        className="px-4 py-3 rounded-md border border-border dark:border-border 
-                           bg-white-shed dark:bg-dark-shed text-gray-800 dark:text-gray-200 outline-none w-full"
-      />
-
-      {/* Submit Button */}
-      <button
-        type="submit"
-        onClick={handleSubmit}
-        className="w-full py-3 rounded-full font-semibold text-black bg-primary hover:opacity-90 cursor-pointer transition-all duration-300"
-      >
-        SEND MESSAGE
-      </button>
-    </form>
+    </MYForm>
   );
 };
 
