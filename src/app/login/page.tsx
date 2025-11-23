@@ -7,6 +7,12 @@ import { storeUserInfo } from "@/services/auth.services";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import z from "zod";
+
+const userLoginSchema = z.object({
+  email: z.string().email("Enter email"),
+  password: z.string().min(1, "Enter password"),
+});
 
 const LoginPage = () => {
   const router = useRouter();
@@ -35,6 +41,7 @@ const LoginPage = () => {
 
         {/* form start */}
         <MYForm
+          schema={userLoginSchema}
           onSubmit={handleLogin}
           defaultValues={{
             email: "",

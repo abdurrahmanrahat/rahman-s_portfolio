@@ -8,6 +8,13 @@ import { storeUserInfo } from "@/services/auth.services";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import z from "zod";
+
+const userSignUpSchema = z.object({
+  name: z.string().min(1, "Enter your name"),
+  email: z.string().email("Enter valid email"),
+  password: z.string().min(1, "Enter your password"),
+});
 
 const RegisterPage = () => {
   const router = useRouter();
@@ -46,6 +53,7 @@ const RegisterPage = () => {
         {/* form start */}
         <MYForm
           onSubmit={handleRegister}
+          schema={userSignUpSchema}
           defaultValues={{
             name: "",
             email: "",
