@@ -9,6 +9,9 @@ export const categoriesData = [
     name: "Resort",
   },
   {
+    name: "Branding",
+  },
+  {
     name: "Education",
   },
 ];
