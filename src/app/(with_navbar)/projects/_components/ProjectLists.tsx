@@ -41,11 +41,9 @@ const ProjectLists = () => {
           />
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-4">
-            {filteredProjects
-              .slice(0, 3)
-              .map((project: TProject, index: number) => (
-                <ProjectCard key={index} project={project} />
-              ))}
+            {filteredProjects.map((project: TProject, index: number) => (
+              <ProjectCard key={index} project={project} />
+            ))}
           </div>
         )}
       </div>
